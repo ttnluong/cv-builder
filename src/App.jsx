@@ -12,7 +12,7 @@ export default function App() {
     address: "",
   });
 
-  function handleChange(e) {
+  function handlePersonalChange(e) {
     const name = e.target.name;
     setPersonal({
       ...personal,
@@ -25,7 +25,7 @@ export default function App() {
       <main>
         <PersonalDetails
           personal={personal}
-          onChange={handleChange}
+          onChange={handlePersonalChange}
           isActive={true}
         />
       </main>
