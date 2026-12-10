@@ -1,10 +1,9 @@
-import foodImg from "./assets/banh-cuon.avif"
+import { FormInput }from "./FormElement";
 
-export function FavoriteFood() {
+export default function PersonalDetails({ personal, onChange }) {
     return (
-    <>
-    <h2>My favorite food is Bánh Ướt</h2>
-    <img src={foodImg} alt="Banh Uot, Vietnamese dish"></img>
-    </>
+        <form>
+            <FormInput label="Name" value={personal.name} name="name" onChange={onChange}/>
+        </form>
     )
 }
