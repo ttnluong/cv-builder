@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import './App.css'
-import PersonalDetails from './components/PersonalSection';
-import CVPreview from './components/CVPreview';
+import { useState } from "react";
+import "./App.css";
+import PersonalDetails from "./components/PersonalSection";
+import CVPreview from "./components/CVPreview";
 
 export default function App() {
   const [personal, setPersonal] = useState({
@@ -14,21 +14,24 @@ export default function App() {
 
   function handleChange(e) {
     const name = e.target.name;
-        setPersonal({
-            ...personal,
-            [name]: e.target.value
-        });
-    }
-
+    setPersonal({
+      ...personal,
+      [name]: e.target.value,
+    });
+  }
 
   return (
     <>
-    <main>
-      <PersonalDetails personal={personal} onChange={handleChange} isActive={true} />
-    </main>
-    <aside>
-      <CVPreview personal={personal} />
-    </aside>
+      <main>
+        <PersonalDetails
+          personal={personal}
+          onChange={handleChange}
+          isActive={true}
+        />
+      </main>
+      <aside>
+        <CVPreview personal={personal} />
+      </aside>
     </>
   );
 }
