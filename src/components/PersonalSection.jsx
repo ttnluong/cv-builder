@@ -1,7 +1,7 @@
 import { FormInput, FormTextarea } from "./FormElement";
 import FormSection from "./FormSection";
 
-export default function PersonalDetails({ personal, onChange }) {
+export default function PersonalSection({ personal, onChange }) {
   return (
     <FormSection title="Personal Details">
       <form>

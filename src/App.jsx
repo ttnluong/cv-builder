@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./styles/App.css";
-import PersonalDetails from "./components/PersonalSection";
+import PersonalSection from "./components/PersonalSection";
 import CVPreview from "./components/CVPreview";
 
 export default function App() {
@@ -24,7 +24,7 @@ export default function App() {
     <>
       <main>
         <section className="editor">
-          <PersonalDetails
+          <PersonalSection
             personal={personal}
             onChange={handlePersonalChange}
             isActive={true}
