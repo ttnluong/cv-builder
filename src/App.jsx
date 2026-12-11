@@ -23,15 +23,17 @@ export default function App() {
   return (
     <>
       <main>
-        <PersonalDetails
-          personal={personal}
-          onChange={handlePersonalChange}
-          isActive={true}
-        />
+        <section className="forms">
+          <PersonalDetails
+            personal={personal}
+            onChange={handlePersonalChange}
+            isActive={true}
+          />
+        </section>
+        <section className="preview">
+          <CVPreview personal={personal} />
+        </section>
       </main>
-      <aside>
-        <CVPreview personal={personal} />
-      </aside>
     </>
   );
 }
