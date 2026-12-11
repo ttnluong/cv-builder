@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./App.css";
+import "./styles/App.css";
 import PersonalDetails from "./components/PersonalSection";
 import CVPreview from "./components/CVPreview";
 
@@ -23,7 +23,7 @@ export default function App() {
   return (
     <>
       <main>
-        <section className="forms">
+        <section className="editor">
           <PersonalDetails
             personal={personal}
             onChange={handlePersonalChange}
