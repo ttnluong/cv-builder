@@ -1,9 +1,9 @@
 import { FormInput, FormTextarea } from "./FormElement";
+import FormSection from "./FormSection";
 
 export default function PersonalDetails({ personal, onChange }) {
   return (
-    <section className="form-section">
-      <h2>Personal Details</h2>
+    <FormSection title="Personal Details">
       <form>
         <FormInput
           label="Name"
@@ -36,6 +36,6 @@ export default function PersonalDetails({ personal, onChange }) {
           onChange={onChange}
         />
       </form>
-    </section>
+    </FormSection>
   );
 }
