@@ -17,18 +17,20 @@ export default function PersonalDetails({ personal, onChange }) {
           name="description"
           onChange={onChange}
         />
-        <FormInput
-          label="Email"
-          value={personal.email}
-          name="email"
-          onChange={onChange}
-        />
-        <FormInput
-          label="Phone"
-          value={personal.phone}
-          name="phone"
-          onChange={onChange}
-        />
+        <div className="form-row">
+          <FormInput
+            label="Email"
+            value={personal.email}
+            name="email"
+            onChange={onChange}
+          />
+          <FormInput
+            label="Phone"
+            value={personal.phone}
+            name="phone"
+            onChange={onChange}
+          />
+        </div>
         <FormInput
           label="Address"
           value={personal.address}

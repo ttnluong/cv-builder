@@ -1,3 +1,5 @@
+import "../styles/FormSection.css";
+
 export default function FormSection({ title, children }) {
   return (
     <section className="form-section">

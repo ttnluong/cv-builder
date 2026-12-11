@@ -1,0 +1,16 @@
+.form-section {
+  display: grid;
+}
+
+form {
+  display: grid;
+}
+
+.form-row {
+  display: flex;
+}
+
+input,
+textarea {
+  display: grid;
+}
