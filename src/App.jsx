@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles/App.css";
 import PersonalSection from "./components/PersonalSection";
+import ExperienceSection from "./components/ExperienceSection";
 import CVPreview from "./components/CVPreview";
 
 export default function App() {
@@ -31,6 +32,22 @@ export default function App() {
     setOpen(true);
   }
 
+  const [experience, setExperience] = useState([]);
+
+  function handleExperienceAdd() {
+    const entry = {
+      id: crypto.randomUUID(),
+      open: true,
+      company: "test",
+      position: "",
+      responsibilities: "",
+      from: "",
+      until: "",
+    };
+
+    setExperience([...experience, entry]);
+  }
+
   return (
     <>
       <header>
@@ -46,10 +63,14 @@ export default function App() {
             onEdit={handleEdit}
             open={open}
           />
+          <ExperienceSection
+            experience={experience}
+            onAdd={handleExperienceAdd}
+          />
         </section>
         <section className="preview">
           <h2>Preview</h2>
-          <CVPreview personal={personal} />
+          <CVPreview personal={personal} experience={experience} />
         </section>
       </main>
     </>
