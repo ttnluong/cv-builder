@@ -15,7 +15,7 @@
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
+  font: 16px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
@@ -59,10 +59,39 @@
   max-width: 100%;
 }
 
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+dialog {
+  font: inherit;
+  color: inherit;
+  border: none;
+}
+
 body {
   height: 100%;
 }
 
 #root {
+  display: grid;
+  gap: 40px;
   height: 100%;
+  padding: 20px;
 }

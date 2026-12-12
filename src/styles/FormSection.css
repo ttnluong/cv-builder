@@ -1,22 +1,61 @@
 .form-section {
   display: grid;
+  gap: 12px;
 }
 
 form {
   display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid black;
 }
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 0.8fr;
   gap: 20px;
 }
 
 label {
   display: grid;
+  font-size: 1rem;
 }
 
 input,
 textarea {
   display: grid;
+  padding: 6px 10px;
+  border: 1px solid black;
+  border-radius: 6px;
+  transition: border 0.15s ease-in-out;
+}
+
+textarea {
+  resize: vertical;
+  field-sizing: content;
+  overflow-y: auto;
+}
+
+.form-actions {
+  margin-top: 10px;
+}
+
+.summary {
+  display: grid;
+  gap: 16px;
+  padding: 8px;
+  border: 1px solid black;
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  transition: transform 0.15s ease;
+}
+
+.btn-primary {
+  background-color: blueviolet;
+  color: white;
+  font-weight: 500;
 }

@@ -3,3 +3,8 @@ main {
   grid-template-columns: 0.8fr 1fr;
   gap: 40px;
 }
+
+.editor {
+  display: grid;
+  gap: 24px;
+}

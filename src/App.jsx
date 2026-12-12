@@ -33,8 +33,12 @@ export default function App() {
 
   return (
     <>
+      <header>
+        <h1>CV Builder</h1>
+      </header>
       <main>
         <section className="editor">
+          <h2>Edit Details</h2>
           <PersonalSection
             personal={personal}
             onChange={handlePersonalChange}
@@ -44,6 +48,7 @@ export default function App() {
           />
         </section>
         <section className="preview">
+          <h2>Preview</h2>
           <CVPreview personal={personal} />
         </section>
       </main>

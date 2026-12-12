@@ -45,14 +45,19 @@ export default function PersonalSection({
             onChange={onChange}
           />
           <div className="form-actions">
-            <button type="submit">Submit</button>
+            <button type="submit" className="btn-primary">
+              Submit
+            </button>
           </div>
         </form>
       ) : (
-        <div>
-          <h4>{personal.name}</h4>
+        <div className="summary">
+          <div className="summary-details">
+            <h4>{personal.name}</h4>
+            <p>Description | Email | Phone | Address</p>
+          </div>
           <div className="summary-actions">
-            <button type="button" onClick={onEdit}>
+            <button type="button" className="btn-primary" onClick={onEdit}>
               Edit
             </button>
           </div>
