@@ -1,7 +1,13 @@
 import { FormInput, FormTextarea } from "./FormElement";
 import FormSection from "./FormSection";
 
-export default function PersonalSection({ personal, onChange }) {
+export default function PersonalSection({
+  personal,
+  onChange,
+  onSubmit,
+  onEdit,
+  open,
+}) {
   return (
     <FormSection title="Personal Details">
       <form>
@@ -37,6 +43,15 @@ export default function PersonalSection({ personal, onChange }) {
           name="address"
           onChange={onChange}
         />
+        <div className="form-actions">
+          <button type="button">Delete</button>
+          <button type="submit" onClick={onSubmit}>
+            Submit
+          </button>
+          <button type="button" onClick={onEdit}>
+            Edit
+          </button>
+        </div>
       </form>
     </FormSection>
   );

@@ -20,6 +20,17 @@ export default function App() {
     });
   }
 
+  const [open, setOpen] = useState(true);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setOpen(false);
+  }
+
+  function handleEdit() {
+    setOpen(true);
+  }
+
   return (
     <>
       <main>
@@ -27,7 +38,9 @@ export default function App() {
           <PersonalSection
             personal={personal}
             onChange={handlePersonalChange}
-            isActive={true}
+            onSubmit={handleSubmit}
+            onEdit={handleEdit}
+            open={open}
           />
         </section>
         <section className="preview">
