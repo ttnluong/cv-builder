@@ -14,10 +14,10 @@ export default function App() {
   });
 
   function handlePersonalChange(e) {
-    const name = e.target.name;
+    const field = e.target.name;
     setPersonal({
       ...personal,
-      [name]: e.target.value,
+      [field]: e.target.value,
     });
   }
 
@@ -46,6 +46,14 @@ export default function App() {
     };
 
     setExperience([...experience, entry]);
+  }
+
+  function handleExperienceChange(e) {
+    const field = e.target.name;
+    setExperience({
+      ...experience,
+      [field]: e.target.value,
+    });
   }
 
   return (
