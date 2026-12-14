@@ -38,7 +38,7 @@ export default function App() {
     const entry = {
       id: crypto.randomUUID(),
       open: true,
-      company: "test",
+      company: "",
       position: "",
       responsibilities: "",
       from: "",
@@ -48,12 +48,17 @@ export default function App() {
     setExperience([...experience, entry]);
   }
 
-  function handleExperienceChange(e) {
+  function handleExperienceChange(id, e) {
     const field = e.target.name;
-    setExperience({
-      ...experience,
-      [field]: e.target.value,
-    });
+    const newList = experience.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            [field]: e.target.value,
+          }
+        : entry,
+    );
+    setExperience(newList);
   }
 
   return (
@@ -74,6 +79,7 @@ export default function App() {
           <ExperienceSection
             experience={experience}
             onAdd={handleExperienceAdd}
+            onChange={handleExperienceChange}
           />
         </section>
         <section className="preview">

@@ -1,50 +1,50 @@
 import { FormInput, FormTextarea } from "./FormElement";
 import FormSection from "./FormSection";
 
-function Experience({ entry, onChange, onSubmit }) {
+function Experience({ entry, onSubmit, onChange }) {
   return (
     <form onSubmit={onSubmit}>
       <FormInput
         label="Company"
         value={entry.company}
         name="company"
-        onChange={onChange}
+        onChange={(e) => onChange(entry.id, e)}
       />
       <FormInput
         label="Position"
         value={entry.position}
         name="position"
-        onChange={onChange}
+        onChange={(e) => onChange(entry.id, e)}
       />
       <FormTextarea
         label="Responsibilities"
         value={entry.responsibilities}
         name="responsibilities"
-        onChange={onChange}
+        onChange={(e) => onChange(entry.id, e)}
       />
       <div className="form-row">
         <FormInput
           label="From"
           value={entry.from}
           name="from"
-          onChange={onChange}
+          onChange={(e) => onChange(entry.id, e)}
         />
         <FormInput
           label="Until"
           value={entry.until}
           name="until"
-          onChange={onChange}
+          onChange={(e) => onChange(entry.id, e)}
         />
       </div>
     </form>
   );
 }
 
-export default function ExperienceSection({ experience, onAdd }) {
+export default function ExperienceSection({ experience, onAdd, onChange }) {
   return (
     <FormSection title="Experience">
       {experience.map((entry) => (
-        <Experience entry={entry} />
+        <Experience key={entry.id} entry={entry} onChange={onChange} />
       ))}
       <button type="button" onClick={onAdd}>
         Add Experience

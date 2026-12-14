@@ -11,7 +11,16 @@ export default function CVPreview({ personal, experience }) {
         <p>{personal.description}</p>
       </header>
       <section>
-        <p>{experience.company}</p>
+        <h2>Experience</h2>
+        {experience.map((entry) => (
+          <article>
+            <h3>{entry.company}</h3>
+            <p>{entry.position}</p>
+            <p>{entry.responsibilities}</p>
+            <p>{entry.from}</p>
+            <p>{entry.until}</p>
+          </article>
+        ))}
       </section>
     </>
   );
