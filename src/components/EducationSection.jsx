@@ -1,0 +1,88 @@
+import { FormInput } from "./FormElement";
+import FormSection from "./FormSection";
+
+function Education({ entry, onChange, onSubmit, onEdit }) {
+  return entry.isOpen ? (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(entry.id);
+      }}
+    >
+      <FormInput
+        label="Institution"
+        value={entry.institution}
+        name="institution"
+        onChange={(e) => onChange(entry.id, e)}
+      />
+      <FormInput
+        label="Study"
+        value={entry.study}
+        name="study"
+        onChange={(e) => onChange(entry.id, e)}
+      />
+      <div className="form-row">
+        <FormInput
+          label="From"
+          value={entry.from}
+          name="from"
+          onChange={(e) => onChange(entry.id, e)}
+        />
+        <FormInput
+          label="Until"
+          value={entry.until}
+          name="until"
+          onChange={(e) => onChange(entry.id, e)}
+        />
+        <div className="form-actions">
+          <button type="submit" className="btn-primary">
+            Submit
+          </button>
+        </div>
+      </div>
+    </form>
+  ) : (
+    <div className="summary">
+      <div className="summary-details">
+        <h4>
+          {entry.institution} - {entry.study}
+        </h4>
+        <p>From | Until</p>
+      </div>
+      <div className="summary-actions">
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => onEdit(entry.id)}
+        >
+          Edit
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function EducationSection({
+  educations,
+  onAdd,
+  onChange,
+  onSubmit,
+  onEdit,
+}) {
+  return (
+    <FormSection title="Education">
+      {educations.map((entry) => (
+        <Education
+          key={entry.id}
+          entry={entry}
+          onChange={onChange}
+          onSubmit={onSubmit}
+          onEdit={onEdit}
+        />
+      ))}
+      <button type="button" onClick={onAdd}>
+        Add Education
+      </button>
+    </FormSection>
+  );
+}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./styles/App.css";
 import PersonalSection from "./components/PersonalSection";
 import ExperienceSection from "./components/ExperienceSection";
+import EducationSection from "./components/EducationSection";
 import CVPreview from "./components/CVPreview";
 
 export default function App() {
@@ -85,6 +86,58 @@ export default function App() {
     setExperiences(newList);
   }
 
+  const [educations, setEducations] = useState([]);
+
+  function handleEducationAdd() {
+    const entry = {
+      id: crypto.randomUUID(),
+      isOpen: true,
+      institution: "",
+      study: "",
+      from: "",
+      until: "",
+    };
+
+    setEducations([...educations, entry]);
+  }
+
+  function handleEducationChange(id, e) {
+    const field = e.target.name;
+    const newList = educations.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            [field]: e.target.value,
+          }
+        : entry,
+    );
+    setEducations(newList);
+  }
+
+  function handleEducationSubmit(id) {
+    const newList = educations.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            isOpen: false,
+          }
+        : entry,
+    );
+    setEducations(newList);
+  }
+
+  function handleEducationEdit(id) {
+    const newList = educations.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            isOpen: true,
+          }
+        : entry,
+    );
+    setEducations(newList);
+  }
+
   return (
     <>
       <header>
@@ -107,10 +160,21 @@ export default function App() {
             onSubmit={handleExperienceSubmit}
             onEdit={handleExperienceEdit}
           />
+          <EducationSection
+            educations={educations}
+            onAdd={handleEducationAdd}
+            onChange={handleEducationChange}
+            onSubmit={handleEducationSubmit}
+            onEdit={handleEducationEdit}
+          />
         </section>
         <section className="preview">
           <h2>Preview</h2>
-          <CVPreview personal={personal} experiences={experiences} />
+          <CVPreview
+            personal={personal}
+            experiences={experiences}
+            educations={educations}
+          />
         </section>
       </main>
     </>

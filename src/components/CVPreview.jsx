@@ -1,4 +1,4 @@
-export default function CVPreview({ personal, experiences }) {
+export default function CVPreview({ personal, experiences, educations }) {
   return (
     <>
       <header>
@@ -17,6 +17,17 @@ export default function CVPreview({ personal, experiences }) {
             <h3>{entry.company}</h3>
             <p>{entry.position}</p>
             <p>{entry.responsibilities}</p>
+            <p>{entry.from}</p>
+            <p>{entry.until}</p>
+          </article>
+        ))}
+      </section>
+      <section>
+        <h2>Education</h2>
+        {educations.map((entry) => (
+          <article>
+            <h3>{entry.institution}</h3>
+            <p>{entry.study}</p>
             <p>{entry.from}</p>
             <p>{entry.until}</p>
           </article>
