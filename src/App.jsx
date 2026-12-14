@@ -37,7 +37,7 @@ export default function App() {
   function handleExperienceAdd() {
     const entry = {
       id: crypto.randomUUID(),
-      open: true,
+      isOpen: true,
       company: "",
       position: "",
       responsibilities: "",
@@ -55,6 +55,30 @@ export default function App() {
         ? {
             ...entry,
             [field]: e.target.value,
+          }
+        : entry,
+    );
+    setExperiences(newList);
+  }
+
+  function handleExperienceSubmit(id) {
+    const newList = experiences.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            isOpen: false,
+          }
+        : entry,
+    );
+    setExperiences(newList);
+  }
+
+  function handleExperienceEdit(id) {
+    const newList = experiences.map((entry) =>
+      entry.id === id
+        ? {
+            ...entry,
+            isOpen: true,
           }
         : entry,
     );
@@ -80,6 +104,8 @@ export default function App() {
             experiences={experiences}
             onAdd={handleExperienceAdd}
             onChange={handleExperienceChange}
+            onSubmit={handleExperienceSubmit}
+            onEdit={handleExperienceEdit}
           />
         </section>
         <section className="preview">
