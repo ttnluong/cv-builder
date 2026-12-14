@@ -40,10 +40,10 @@ function Experience({ entry, onSubmit, onChange }) {
   );
 }
 
-export default function ExperienceSection({ experience, onAdd, onChange }) {
+export default function ExperienceSection({ experiences, onAdd, onChange }) {
   return (
     <FormSection title="Experience">
-      {experience.map((entry) => (
+      {experiences.map((entry) => (
         <Experience key={entry.id} entry={entry} onChange={onChange} />
       ))}
       <button type="button" onClick={onAdd}>

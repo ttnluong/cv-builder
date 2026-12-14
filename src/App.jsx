@@ -32,7 +32,7 @@ export default function App() {
     setIsPersonalOpen(true);
   }
 
-  const [experience, setExperience] = useState([]);
+  const [experiences, setExperiences] = useState([]);
 
   function handleExperienceAdd() {
     const entry = {
@@ -45,12 +45,12 @@ export default function App() {
       until: "",
     };
 
-    setExperience([...experience, entry]);
+    setExperiences([...experiences, entry]);
   }
 
   function handleExperienceChange(id, e) {
     const field = e.target.name;
-    const newList = experience.map((entry) =>
+    const newList = experiences.map((entry) =>
       entry.id === id
         ? {
             ...entry,
@@ -58,7 +58,7 @@ export default function App() {
           }
         : entry,
     );
-    setExperience(newList);
+    setExperiences(newList);
   }
 
   return (
@@ -77,14 +77,14 @@ export default function App() {
             open={isPersonalOpen}
           />
           <ExperienceSection
-            experience={experience}
+            experiences={experiences}
             onAdd={handleExperienceAdd}
             onChange={handleExperienceChange}
           />
         </section>
         <section className="preview">
           <h2>Preview</h2>
-          <CVPreview personal={personal} experience={experience} />
+          <CVPreview personal={personal} experiences={experiences} />
         </section>
       </main>
     </>
