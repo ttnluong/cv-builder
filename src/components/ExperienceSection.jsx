@@ -1,7 +1,7 @@
 import { FormInput, FormTextarea } from "./FormElement";
 import FormSection from "./FormSection";
 
-function Experience({ entry, onChange, onSubmit, onEdit }) {
+function Experience({ entry, onChange, onSubmit, onEdit, onDelete }) {
   return entry.isOpen ? (
     <form
       onSubmit={(e) => {
@@ -44,6 +44,13 @@ function Experience({ entry, onChange, onSubmit, onEdit }) {
           <button type="submit" className="btn-primary">
             Submit
           </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => onDelete(entry.id)}
+          >
+            Delete
+          </button>
         </div>
       </div>
     </form>
@@ -63,6 +70,13 @@ function Experience({ entry, onChange, onSubmit, onEdit }) {
         >
           Edit
         </button>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => onDelete(entry.id)}
+        >
+          Delete
+        </button>
       </div>
     </div>
   );
@@ -74,6 +88,7 @@ export default function ExperienceSection({
   onChange,
   onSubmit,
   onEdit,
+  onDelete,
 }) {
   return (
     <FormSection title="Experience">
@@ -84,6 +99,7 @@ export default function ExperienceSection({
           onChange={onChange}
           onSubmit={onSubmit}
           onEdit={onEdit}
+          onDelete={onDelete}
         />
       ))}
       <button type="button" onClick={onAdd}>

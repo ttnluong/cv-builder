@@ -1,7 +1,7 @@
 import { FormInput } from "./FormElement";
 import FormSection from "./FormSection";
 
-function Education({ entry, onChange, onSubmit, onEdit }) {
+function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
   return entry.isOpen ? (
     <form
       onSubmit={(e) => {
@@ -38,6 +38,13 @@ function Education({ entry, onChange, onSubmit, onEdit }) {
           <button type="submit" className="btn-primary">
             Submit
           </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => onDelete(entry.id)}
+          >
+            Delete
+          </button>
         </div>
       </div>
     </form>
@@ -57,6 +64,13 @@ function Education({ entry, onChange, onSubmit, onEdit }) {
         >
           Edit
         </button>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => onDelete(entry.id)}
+        >
+          Delete
+        </button>
       </div>
     </div>
   );
@@ -68,6 +82,7 @@ export default function EducationSection({
   onChange,
   onSubmit,
   onEdit,
+  onDelete,
 }) {
   return (
     <FormSection title="Education">
@@ -78,6 +93,7 @@ export default function EducationSection({
           onChange={onChange}
           onSubmit={onSubmit}
           onEdit={onEdit}
+          onDelete={onDelete}
         />
       ))}
       <button type="button" onClick={onAdd}>

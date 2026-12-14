@@ -86,6 +86,11 @@ export default function App() {
     setExperiences(newList);
   }
 
+  function handleExperienceDelete(id) {
+    const newList = experiences.filter((entry) => entry.id !== id);
+    setExperiences(newList);
+  }
+
   const [educations, setEducations] = useState([]);
 
   function handleEducationAdd() {
@@ -138,6 +143,11 @@ export default function App() {
     setEducations(newList);
   }
 
+  function handleEducationDelete(id) {
+    const newList = educations.filter((entry) => entry.id !== id);
+    setEducations(newList);
+  }
+
   return (
     <>
       <header>
@@ -159,6 +169,7 @@ export default function App() {
             onChange={handleExperienceChange}
             onSubmit={handleExperienceSubmit}
             onEdit={handleExperienceEdit}
+            onDelete={handleExperienceDelete}
           />
           <EducationSection
             educations={educations}
@@ -166,6 +177,7 @@ export default function App() {
             onChange={handleEducationChange}
             onSubmit={handleEducationSubmit}
             onEdit={handleEducationEdit}
+            onDelete={handleEducationDelete}
           />
         </section>
         <section className="preview">
