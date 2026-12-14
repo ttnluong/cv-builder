@@ -21,15 +21,15 @@ export default function App() {
     });
   }
 
-  const [open, setOpen] = useState(true);
+  const [isPersonalOpen, setIsPersonalOpen] = useState(true);
 
-  function handleSubmit(e) {
+  function handlePersonalSubmit(e) {
     e.preventDefault();
-    setOpen(false);
+    setIsPersonalOpen(false);
   }
 
-  function handleEdit() {
-    setOpen(true);
+  function handlePersonalEdit() {
+    setIsPersonalOpen(true);
   }
 
   const [experience, setExperience] = useState([]);
@@ -72,9 +72,9 @@ export default function App() {
           <PersonalSection
             personal={personal}
             onChange={handlePersonalChange}
-            onSubmit={handleSubmit}
-            onEdit={handleEdit}
-            open={open}
+            onSubmit={handlePersonalSubmit}
+            onEdit={handlePersonalEdit}
+            open={isPersonalOpen}
           />
           <ExperienceSection
             experience={experience}
