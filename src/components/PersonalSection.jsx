@@ -6,11 +6,11 @@ export default function PersonalSection({
   onChange,
   onSubmit,
   onEdit,
-  open,
+  isOpen,
 }) {
   return (
     <FormSection title="Personal Details">
-      {open ? (
+      {isOpen ? (
         <form onSubmit={onSubmit}>
           <FormInput
             label="Name"

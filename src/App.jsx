@@ -74,7 +74,7 @@ export default function App() {
             onChange={handlePersonalChange}
             onSubmit={handlePersonalSubmit}
             onEdit={handlePersonalEdit}
-            open={isPersonalOpen}
+            isOpen={isPersonalOpen}
           />
           <ExperienceSection
             experiences={experiences}
