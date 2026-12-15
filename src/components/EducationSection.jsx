@@ -1,18 +1,8 @@
-import { useState } from "react";
 import { FormInput } from "./FormElement";
 import FormSection from "./FormSection";
+import DeleteButton from "./DeleteButton";
 
 function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
-  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-
-  function handleDeleteClick() {
-    setIsConfirmingDelete(true);
-  }
-
-  function handleCancelClick() {
-    setIsConfirmingDelete(false);
-  }
-
   return entry.isOpen ? (
     <form
       onSubmit={(e) => {
@@ -49,29 +39,7 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
           <button type="submit" className="btn-primary">
             Submit
           </button>
-          {isConfirmingDelete ? (
-            <div className="confirmation">
-              <p>Are you sure?</p>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => onDelete(entry.id)}
-              >
-                Confirm
-              </button>
-              <button type="button" className="btn" onClick={handleCancelClick}>
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={handleDeleteClick}
-            >
-              Delete
-            </button>
-          )}
+          <DeleteButton entry={entry} onDelete={onDelete} />
         </div>
       </div>
     </form>
@@ -91,29 +59,7 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
         >
           Edit
         </button>
-        {isConfirmingDelete ? (
-          <div className="confirmation">
-            <p>Are you sure?</p>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => onDelete(entry.id)}
-            >
-              Confirm
-            </button>
-            <button type="button" className="btn" onClick={handleCancelClick}>
-              Cancel
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={handleDeleteClick}
-          >
-            Delete
-          </button>
-        )}
+        <DeleteButton entry={entry} onDelete={onDelete} />
       </div>
     </div>
   );
