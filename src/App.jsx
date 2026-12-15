@@ -14,6 +14,14 @@ export default function App() {
     address: "",
   });
 
+  const [isPersonalOpen, setIsPersonalOpen] = useState(true);
+
+  const [experiences, setExperiences] = useState([]);
+
+  const [educations, setEducations] = useState([]);
+
+  // Personal
+
   function handlePersonalChange(e) {
     const field = e.target.name;
     setPersonal({
@@ -21,8 +29,6 @@ export default function App() {
       [field]: e.target.value,
     });
   }
-
-  const [isPersonalOpen, setIsPersonalOpen] = useState(true);
 
   function handlePersonalSubmit(e) {
     e.preventDefault();
@@ -33,7 +39,7 @@ export default function App() {
     setIsPersonalOpen(true);
   }
 
-  const [experiences, setExperiences] = useState([]);
+  // Experience
 
   function handleExperienceAdd() {
     const entry = {
@@ -91,7 +97,7 @@ export default function App() {
     setExperiences(newList);
   }
 
-  const [educations, setEducations] = useState([]);
+  // Education
 
   function handleEducationAdd() {
     const entry = {
