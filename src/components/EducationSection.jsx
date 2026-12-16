@@ -22,7 +22,7 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
         name="study"
         onChange={(e) => onChange(entry.id, e)}
       />
-      <div className="form-row">
+      <div className="form-row form-date">
         <FormInput
           label="From"
           value={entry.from}
@@ -85,9 +85,11 @@ export default function EducationSection({
           onDelete={onDelete}
         />
       ))}
-      <button type="button" onClick={onAdd}>
-        Add Education
-      </button>
+      <div className="section-actions">
+        <button type="button" className="btn-secondary btn-add" onClick={onAdd}>
+          + Add Education
+        </button>
+      </div>
     </FormSection>
   );
 }

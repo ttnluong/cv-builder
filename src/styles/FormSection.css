@@ -12,8 +12,12 @@ form {
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 0.8fr;
+  grid-template-columns: 1fr 0.75fr;
   gap: 20px;
+}
+
+.form-date {
+  grid-template-columns: 1fr 1fr;
 }
 
 label {
@@ -25,8 +29,9 @@ input,
 textarea {
   display: grid;
   padding: 6px 10px;
-  border: 1px solid black;
+  border: 1px solid var(--border-input);
   border-radius: 6px;
+  color: var(--text-h);
   transition: border 0.15s ease-in-out;
 }
 
@@ -36,26 +41,71 @@ textarea {
   overflow-y: auto;
 }
 
+input:hover,
+textarea:hover {
+  border: 1px solid var(--border);
+}
+
+input:focus,
+textarea:focus {
+  border: 1px solid var(--accent);
+  outline: 1px solid var(--accent);
+}
+
 .form-actions {
+  display: flex;
+  gap: 12px;
   margin-top: 10px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 0px;
+  font-size: 0.875rem;
+  transition: transform 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-bg);
+  color: var(--text-btn);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  border-color: var(--accent-bg);
+  color: var(--accent-bg);
+  font-weight: 600;
 }
 
 .summary {
   display: grid;
   gap: 16px;
   padding: 8px;
-  border: 1px solid black;
+  border: 1px solid var(--border);
 }
 
-button {
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  transition: transform 0.15s ease;
+.summary-actions {
+  display: flex;
+  gap: 12px;
 }
 
-.btn-primary {
-  background-color: blueviolet;
-  color: white;
-  font-weight: 500;
+.section-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-add {
+  padding: 8px 48px;
+  margin-top: 8px;
+}
+
+.confirmation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirmation p {
+  color: var(--text-h);
 }

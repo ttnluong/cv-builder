@@ -16,17 +16,21 @@ export default function DeleteButton({ entry, onDelete }) {
       <p>Are you sure?</p>
       <button
         type="button"
+        className="btn-secondary"
+        onClick={handleCancelClick}
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
         className="btn-primary"
         onClick={() => onDelete(entry.id)}
       >
         Confirm
       </button>
-      <button type="button" className="btn" onClick={handleCancelClick}>
-        Cancel
-      </button>
     </div>
   ) : (
-    <button type="button" className="btn-primary" onClick={handleDeleteClick}>
+    <button type="button" className="btn-secondary" onClick={handleDeleteClick}>
       Delete
     </button>
   );
