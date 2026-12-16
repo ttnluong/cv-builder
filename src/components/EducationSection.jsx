@@ -35,12 +35,12 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
           name="until"
           onChange={(e) => onChange(entry.id, e)}
         />
-        <div className="form-actions">
-          <button type="submit" className="btn-primary">
-            Submit
-          </button>
-          <DeleteButton entry={entry} onDelete={onDelete} />
-        </div>
+      </div>
+      <div className="form-actions">
+        <button type="submit" className="btn-primary">
+          Submit
+        </button>
+        <DeleteButton entry={entry} onDelete={onDelete} />
       </div>
     </form>
   ) : (
