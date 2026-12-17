@@ -68,7 +68,7 @@ export default function CVPreview({ personal, experiences, educations }) {
               </div>
               <div className="entry-details">
                 <h3>{entry.study}</h3>
-                <p>{entry.info}</p>
+                <p>{entry.additionalInfo}</p>
               </div>
             </article>
           ))}

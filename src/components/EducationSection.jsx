@@ -1,4 +1,4 @@
-import { FormInput } from "./FormElement";
+import { FormInput, FormTextarea } from "./FormElement";
 import FormSection from "./FormSection";
 import DeleteButton from "./DeleteButton";
 
@@ -20,6 +20,12 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
         label="Study"
         value={entry.study}
         name="study"
+        onChange={(e) => onChange(entry.id, e)}
+      />
+      <FormTextarea
+        label="Additional info"
+        value={entry.additionalInfo}
+        name="additionalInfo"
         onChange={(e) => onChange(entry.id, e)}
       />
       <div className="form-row form-date">
