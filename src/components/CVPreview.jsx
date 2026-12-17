@@ -13,66 +13,72 @@ export default function CVPreview({ personal, experiences, educations }) {
             <span>{personal.address}</span>
           </address>
         </header>
-        <section>
-          <header>
-            <h2>Profile</h2>
-            <hr></hr>
-          </header>
-          <p>{personal.description}</p>
-        </section>
-        <section>
-          <header>
-            <h2>Experience</h2>
-            <hr></hr>
-          </header>
-          {experiences.map((entry) => (
-            <article>
-              <div className="entry-meta">
-                <h3>{entry.company}</h3>
-                <div className="entry-date">
-                  <p>
-                    <span>{entry.from}</span>
-                    {entry.from && entry.until && "\u00a0- "}
-                    <span>{entry.until}</span>
-                  </p>
+        {personal.description && (
+          <section>
+            <header>
+              <h2>Profile</h2>
+              <hr></hr>
+            </header>
+            <p>{personal.description}</p>
+          </section>
+        )}
+        {experiences.length > 0 && (
+          <section>
+            <header>
+              <h2>Experience</h2>
+              <hr></hr>
+            </header>
+            {experiences.map((entry) => (
+              <article key={entry.id}>
+                <div className="entry-meta">
+                  <h3>{entry.company}</h3>
+                  <div className="entry-date">
+                    <p>
+                      <span>{entry.from}</span>
+                      {entry.from && entry.until && "\u00a0- "}
+                      <span>{entry.until}</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="entry-details">
-                <h3>{entry.position}</h3>
-                <ul>
-                  {entry.responsibilities &&
-                    entry.responsibilities
-                      .split("\n")
-                      .map((line) => <li key={line.index}>{line}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </section>
-        <section>
-          <header>
-            <h2>Education</h2>
-            <hr></hr>
-          </header>
-          {educations.map((entry) => (
-            <article>
-              <div className="entry-meta">
-                <h3>{entry.institution}</h3>
-                <div className="entry-date">
-                  <p>
-                    <span>{entry.from}</span>
-                    {entry.from && entry.until && "\u00a0- "}
-                    <span>{entry.until}</span>
-                  </p>
+                <div className="entry-details">
+                  <h3>{entry.position}</h3>
+                  <ul>
+                    {entry.responsibilities &&
+                      entry.responsibilities
+                        .split("\n")
+                        .map((line) => <li key={line.index}>{line}</li>)}
+                  </ul>
                 </div>
-              </div>
-              <div className="entry-details">
-                <h3>{entry.study}</h3>
-                <p>{entry.additionalInfo}</p>
-              </div>
-            </article>
-          ))}
-        </section>
+              </article>
+            ))}
+          </section>
+        )}
+        {educations.length > 0 && (
+          <section>
+            <header>
+              <h2>Education</h2>
+              <hr></hr>
+            </header>
+            {educations.map((entry) => (
+              <article key={entry.id}>
+                <div className="entry-meta">
+                  <h3>{entry.institution}</h3>
+                  <div className="entry-date">
+                    <p>
+                      <span>{entry.from}</span>
+                      {entry.from && entry.until && "\u00a0- "}
+                      <span>{entry.until}</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="entry-details">
+                  <h3>{entry.study}</h3>
+                  <p>{entry.additionalInfo}</p>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
       </article>
     </div>
   );
