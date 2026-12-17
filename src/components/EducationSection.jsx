@@ -55,7 +55,7 @@ function Education({ entry, onChange, onSubmit, onEdit, onDelete }) {
         <h4>
           {entry.institution} - {entry.study}
         </h4>
-        <p>From | Until</p>
+        <p>Additional info | From | Until</p>
       </div>
       <div className="summary-actions">
         <button

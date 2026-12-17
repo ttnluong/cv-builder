@@ -7,18 +7,40 @@ import CVPreview from "./components/CVPreview";
 
 export default function App() {
   const [personal, setPersonal] = useState({
-    name: "",
-    description: "",
-    email: "",
-    phone: "",
-    address: "",
+    name: "Layla",
+    description:
+      "English teacher who helps students build confidence in speaking and writing through practical, engaging lessons.",
+    email: "layla@example.org",
+    phone: "+31 6 12345678",
+    address: "Utrecht, Netherlands",
   });
 
   const [isPersonalOpen, setIsPersonalOpen] = useState(true);
 
-  const [experiences, setExperiences] = useState([]);
+  const [experiences, setExperiences] = useState([
+    {
+      id: "example-experience",
+      isOpen: false,
+      company: "St. Gregorius College",
+      position: "English Teacher",
+      responsibilities:
+        "Teach English to students aged 12 to 16\nDesign lesson plans and reading activities\nOrganise a weekly conversation club",
+      from: "Jul 2024",
+      until: "Present",
+    },
+  ]);
 
-  const [educations, setEducations] = useState([]);
+  const [educations, setEducations] = useState([
+    {
+      id: "exampe-education",
+      isOpen: false,
+      institution: "Utrecht University",
+      study: "BA English Language and Culture",
+      additionalInfo: "Minor in Education",
+      from: "2019",
+      until: "2023",
+    },
+  ]);
 
   // Personal
 
@@ -105,6 +127,7 @@ export default function App() {
       isOpen: true,
       institution: "",
       study: "",
+      additionalInfo: "",
       from: "",
       until: "",
     };
