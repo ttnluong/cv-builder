@@ -15,7 +15,7 @@ export default function CVPreview({ personal, experiences, educations }) {
         </header>
         <section>
           <header>
-            <h2>About</h2>
+            <h2>Profile</h2>
             <hr></hr>
           </header>
           <p>{personal.description}</p>
