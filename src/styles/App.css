@@ -1,10 +1,12 @@
 main {
   display: grid;
-  grid-template-columns: 0.8fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 80px;
 }
 
-.editor {
+.editor,
+.preview {
   display: grid;
   gap: 24px;
 }
