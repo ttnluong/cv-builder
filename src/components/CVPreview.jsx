@@ -46,7 +46,7 @@ export default function CVPreview({ personal, experiences, educations }) {
                     {entry.responsibilities &&
                       entry.responsibilities
                         .split("\n")
-                        .map((line) => <li key={line.index}>{line}</li>)}
+                        .map((line, index) => <li key={index}>{line}</li>)}
                   </ul>
                 </div>
               </article>
