@@ -2,7 +2,7 @@
 
 A CV builder made with React and Vite, as part of [The Odin Project](https://www.theodinproject.com/lessons/node-path-react-new-cv-application) curriculum. Fill in your details on the left and watch an A4-style CV update live on the right.
 
-**Live demo:** (https://cv-builder.ttnluong.workders.dev)
+**Live demo:** (https://cv-builder.ttnluong.workers.dev)
 
 ## Features
 
